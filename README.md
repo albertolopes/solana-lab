@@ -78,4 +78,3 @@ cd solana-frontend && npm run dev
 This project is for educational purposes (Solana Lab) and is licensed under the ISC License.
 
 ---
-*Created as part of an Advanced Agentic Coding session.*
