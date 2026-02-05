@@ -1,0 +1,56 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model DcaSchedule {
+  id                BigInt   @id @default(autoincrement())
+  userPublicKey     String
+  inputMint         String
+  outputMint        String
+  amountPerCycle    String
+  frequencySeconds  Int
+  totalCycles       Int
+  cyclesExecuted    Int      @default(0)
+  depositTxSignature String?
+  isActive          Boolean  @default(true)
+  createdAt         DateTime @default(now())
+  updatedAt         DateTime @updatedAt
+  
+  history           TradeHistory[]
+}
+
+model TradeHistory {
+  id              BigInt      @id @default(autoincrement())
+  dcaScheduleId   BigInt
+  dcaSchedule     DcaSchedule @relation(fields: [dcaScheduleId], references: [id])
+  txSignature     String?
+  status          String
+  timestamp       DateTime    @default(now())
+  inputAmount     String
+  outputAmount    String?
+  errorLog        String?
+}
+
+model Token {
+  id        BigInt  @id @default(autoincrement())
+  symbol    String  @unique
+  mint      String  @unique
+  decimals  Int
+  logoURI   String?
+  isStable  Boolean @default(false)
+}
+
+model UserWallet {
+  id                  BigInt   @id @default(autoincrement())
+  publicKey           String   @unique
+  encryptedPrivateKey String
+  isDefault           Boolean  @default(true)
+  label               String?
+  createdAt           DateTime @default(now())
+  updatedAt           DateTime @updatedAt
+}
